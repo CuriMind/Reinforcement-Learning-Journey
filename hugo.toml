@@ -21,6 +21,11 @@ disableKinds = ["taxonomy", "term", "RSS"]
   [[module.mounts]]
     source = "README.md"
     target = "content/_index.md"
+  # 注意：声明 module.mounts 后，同 target 的默认挂载会被替换。
+  # 所以 static/ 必须显式挂回来，否则 static/css/site.css 不会进入构建产物（站点会丢失侧边栏样式）。
+  [[module.mounts]]
+    source = "static"
+    target = "static"
   # 许可证同源：根目录的 LICENSE 直接发布为 /LICENSE，README 里的相对链接在站点上也能用
   [[module.mounts]]
     source = "LICENSE"
