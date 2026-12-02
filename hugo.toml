@@ -21,6 +21,10 @@ disableKinds = ["taxonomy", "term", "RSS"]
   [[module.mounts]]
     source = "README.md"
     target = "content/_index.md"
+  # 许可证同源：根目录的 LICENSE 直接发布为 /LICENSE，README 里的相对链接在站点上也能用
+  [[module.mounts]]
+    source = "LICENSE"
+    target = "static/LICENSE"
 
 [markup.goldmark.renderer]
   unsafe = true                # 书里用了 <br>、HTML 注释等原始标记
